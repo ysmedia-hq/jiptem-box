@@ -1,28 +1,63 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>집템창고</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>집템창고</title><meta name="theme-color" content="#FFF4E8"><link rel="icon" href="assets/logo.png">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#222;--muted:#888;--accent:#ff6a3d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
-.wrap{max-width:480px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:22px;margin:8px 0 4px;text-align:center}.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
-.disc{background:#fff3ea;border-radius:10px;padding:10px 12px;font-size:12px;color:#8a5a3c;margin-bottom:14px;line-height:1.5}
-.search{display:flex;gap:8px;margin-bottom:16px}.search input{flex:1;font-size:17px;padding:12px 14px;border:2px solid #eee;border-radius:12px;outline:none}
-.search input:focus{border-color:var(--accent)}
-.item{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);text-decoration:none;color:inherit}
-.item img{width:64px;height:84px;object-fit:cover;border-radius:10px;background:#eee;flex:none}
-.no{font-size:12px;font-weight:700;color:var(--accent)}.name{font-size:15px;font-weight:600;margin:2px 0 6px;line-height:1.3}
-.btn{display:inline-block;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
-.empty{text-align:center;color:var(--muted);padding:30px 0}
+@font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/Pretendard-Medium.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-display:swap;src:url(assets/Pretendard-Bold.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;font-display:swap;src:url(assets/Pretendard-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:900;font-display:swap;src:url(assets/Pretendard-Black.woff2) format('woff2')}
+@font-face{font-family:'BlackHanSans';font-display:swap;src:url(assets/BlackHanSans.woff2) format('woff2')}
+:root{--bg:#FFF4E8;--ink:#1F1B2E;--sub:#7A6F66;--accent:#FF6A3D;--accent2:#FFB547;--mint:#2FBF9B;--card:#FFFFFF;--line:#F2E3D3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;letter-spacing:-.02em;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(420px 320px at 0% 0%,#FFD3BD 0%,transparent 70%),
+ radial-gradient(380px 300px at 100% 12%,#FFE7A3 0%,transparent 70%),
+ radial-gradient(460px 360px at 50% 105%,#CFF1E4 0%,transparent 70%),var(--bg)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.35;background-image:radial-gradient(#E9D5C1 1px,transparent 1.2px);background-size:18px 18px}
+.wrap{max-width:480px;margin:0 auto;padding:26px 16px 60px}
+.head{text-align:center}
+.logo{width:96px;height:96px;border-radius:50%;box-shadow:0 8px 24px rgba(255,106,61,.25),0 0 0 4px #fff;display:block;margin:0 auto 8px}
+.handle{display:inline-block;font-size:14px;font-weight:800;color:var(--sub);text-decoration:none;margin-bottom:10px}
+h1{font-family:'BlackHanSans','Pretendard',sans-serif;font-weight:400;font-size:46px;line-height:1;margin:0;letter-spacing:0}
+h1 span{background:linear-gradient(transparent 62%,#FFC9A8 62%);padding:0 4px}
+.tag{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent);background:#fff;border:1.5px solid #FFD6C4;border-radius:999px;padding:4px 12px}
+.led{display:flex;align-items:center;gap:0;margin:18px 0 16px;border-radius:14px;overflow:hidden;background:#15121D;border:2px solid #2A2433;box-shadow:inset 0 0 18px rgba(0,0,0,.6),0 6px 18px rgba(31,27,46,.18);position:relative}
+.led .mega{flex:none;width:46px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:2;background:#15121D}
+.led .mega{animation:pulse 1.2s ease-in-out infinite}
+.led .rail{flex:1;overflow:hidden;position:relative;height:44px;background-image:radial-gradient(rgba(255,210,74,.13) 1px,transparent 1.4px);background-size:5px 5px}
+.led .track{position:absolute;top:0;left:0;height:44px;display:flex;align-items:center;white-space:nowrap;animation:scroll 16s linear infinite}
+.led .track b{font-weight:900;font-size:16px;color:#FFD24A;text-shadow:0 0 6px rgba(255,190,40,.9),0 0 14px rgba(255,140,0,.55);padding-right:60px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.hook{text-align:center;margin:6px 0 12px}
+.hook .big{font-size:21px;font-weight:900;line-height:1.35}
+.hook .big em{font-style:normal;color:var(--accent)}
+.hook .small{font-size:14px;font-weight:500;color:var(--sub);margin-top:4px}
+.search{position:relative;margin-bottom:18px}
+.search input{width:100%;font-family:inherit;font-size:18px;font-weight:700;padding:15px 16px 15px 48px;border:2px solid var(--ink);border-radius:16px;outline:none;background:#fff;box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
+.search input::placeholder{color:#B5A99D;font-weight:500}
+.search input:focus{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent)}
+.search .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:20px}
+.item{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:12px;box-shadow:0 4px 14px rgba(140,90,50,.08);text-decoration:none;color:inherit;transition:transform .15s}
+.item:active{transform:scale(.98)}
+.item img{width:72px;height:96px;object-fit:cover;border-radius:12px;background:#F3E9DF;flex:none}
+.no{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:6px;padding:2px 7px}
+.name{font-size:16px;font-weight:800;margin:6px 0 8px;line-height:1.3}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--accent),#FF8A4C);color:#fff;font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;box-shadow:0 3px 8px rgba(255,106,61,.35)}
+.empty{text-align:center;color:var(--sub);font-weight:700;padding:30px 0}
+.foot{text-align:center;font-size:12px;color:#B5A99D;margin-top:24px}
 </style></head><body><div class="wrap">
-<h1>집템창고</h1><p class="sub">영상 속 번호를 검색해 주세요</p>
-<div class="disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
-<div class="search"><input id="q" inputmode="numeric" placeholder="번호 검색 (예: 002)" autocomplete="off"></div>
-<div id="list"></div></div>
+<div class="head"><img class="logo" src="assets/logo.png" alt=""><a class="handle" href="https://www.instagram.com/jiptem.box/" target="_blank" rel="noopener">@jiptem.box</a><h1><span>집템창고</span></h1><div class="tag">BEST 살림 꿀템 모음</div></div>
+<div class="led"><div class="mega">📢</div><div class="rail"><div class="track"><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b><b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></div></div></div>
+<div class="hook"><div class="big">영상 속 꿀템,<br><em>번호로</em> 찾아보세요!</div><div class="small">릴스 품목 번호를 아래에 입력해 주세요</div></div>
+<div class="search"><span class="ic">🔎</span><input id="q" inputmode="numeric" placeholder="번호 입력 (예: 002)" autocomplete="off"></div>
+<div id="list"></div><div class="foot">집템창고</div></div>
 <script>
 let items=[];const L=document.getElementById('list'),Q=document.getElementById('q');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function draw(){const q=Q.value.trim().replace(/^0+/,'');const f=items.filter(x=>!q||String(+x.no).startsWith(q)||x.name.includes(Q.value.trim()));
-L.innerHTML=f.length?f.map(x=>`<a class="item" href="${esc(x.link)}" target="_blank" rel="noopener sponsored"><img src="${esc(x.img||'')}" alt="" loading="lazy"><div><div class="no">No.${esc(x.no)}</div><div class="name">${esc(x.name)}</div><span class="btn">쿠팡에서 보기</span></div></a>`).join(''):'<div class="empty">찾는 번호가 없어요</div>'}
+L.innerHTML=f.length?f.map(x=>`<a class="item" href="${esc(x.link)}" target="_blank" rel="noopener sponsored"><img src="${esc(x.img||'')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><span class="no">No.${esc(x.no)}</span><div class="name">${esc(x.name)}</div><span class="btn">쿠팡에서 보기 →</span></div></a>`).join(''):'<div class="empty">앗, 아직 없는 번호예요 🥲</div>'}
 Q.oninput=draw;fetch('products.json?t='+Date.now()).then(r=>r.json()).then(d=>{items=d.items||[];const p=new URLSearchParams(location.search).get('no');if(p)Q.value=p;draw()});
 </script></body></html>
