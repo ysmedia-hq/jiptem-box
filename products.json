@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "no": "002",
+   "name": "도넛 오븐장갑",
+   "link": "https://link.coupang.com/a/jvfbFyIXdY",
+   "img": "img/002.jpg",
+   "added": "2026-12-21"
+  },
+  {
    "no": "001",
    "name": "껍질 보관 커버형 감자칼",
    "link": "https://link.coupang.com/a/jux59qBgo8",
@@ -8,5 +15,5 @@
    "added": "2026-12-21"
   }
  ],
- "updated": "2026-12-21 03:18"
+ "updated": "2026-12-21 16:28"
 }
