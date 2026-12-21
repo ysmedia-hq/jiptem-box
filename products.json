@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "no": "004",
+   "name": "스마트 커튼 오프너",
+   "link": "https://link.coupang.com/a/jwmap1CJXg",
+   "img": "img/004.jpg",
+   "added": "2026-12-21"
+  },
+  {
    "no": "003",
    "name": "침구 로봇청소기",
    "link": "https://link.coupang.com/a/jwdFC0l1Ns",
@@ -22,5 +29,5 @@
    "added": "2026-12-21"
   }
  ],
- "updated": "2026-12-21 17:49"
+ "updated": "2026-12-21 17:50"
 }
