@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "no": "005",
+   "name": "미니 식기세척기",
+   "link": "https://link.coupang.com/a/jvRLHTAtq0",
+   "img": "img/005.jpg",
+   "added": "2026-12-21"
+  },
+  {
    "no": "004",
    "name": "스마트 커튼 오프너",
    "link": "https://link.coupang.com/a/jwmap1CJXg",
@@ -29,5 +36,5 @@
    "added": "2026-12-21"
   }
  ],
- "updated": "2026-12-21 17:50"
+ "updated": "2026-12-21 19:45"
 }
