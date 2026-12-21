@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "no": "003",
+   "name": "침구 로봇청소기",
+   "link": "https://link.coupang.com/a/jwdFC0l1Ns",
+   "img": "img/003.jpg",
+   "added": "2026-12-21"
+  },
+  {
    "no": "002",
    "name": "도넛 오븐장갑",
    "link": "https://link.coupang.com/a/jvfbFyIXdY",
@@ -15,5 +22,5 @@
    "added": "2026-12-21"
   }
  ],
- "updated": "2026-12-21 16:28"
+ "updated": "2026-12-21 17:49"
 }
